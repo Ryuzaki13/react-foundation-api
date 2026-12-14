@@ -1,27 +1,34 @@
 import { notify } from "@ryuzaki13/react-foundation-lib/notifications";
-import { QueryClient } from "@tanstack/react-query";
+import {
+	type ODataOperationMethod,
+	type ODataServiceConfig,
+	type ODataTargetMetadata,
+	type UnwrappedODataParameters,
+	type WrappedODataParameters
+} from "@ryuzaki13/react-foundation-lib/odata-service";
+import { type QueryClient } from "@tanstack/react-query";
 
 import { HTTP_HEADER_CONTENT_TYPE, HTTP_HEADER_ACCEPT, HTTP_CONTENT_TYPE_JSON } from "../http/httpProtocolConstants";
 
-import { buildODataFetchRequest, ODataFetchRequestPreview } from "./odataFetch";
+import { buildODataFetchRequest, type ODataFetchRequestPreview } from "./odataFetch";
 import {
-	ODataArrayOperationMethod,
-	ODataCreateFnOptions,
-	ODataDeleteFnOptions,
+	type ODataArrayOperationMethod,
+	type ODataCreateFnOptions,
+	type ODataDeleteFnOptions,
 	odataFetchFn,
-	ODataFetchFnImplementationArgs,
-	ODataFetchFnRequest,
-	ODataFetchFnRunner,
-	ODataFetchFnSharedOptions,
-	ODataFunctionImportFnOptions,
-	ODataQueryArrayTransform,
-	ODataQueryFnOptions,
-	ODataQuerySingleTransform,
-	ODataReadFnOptions,
-	ODataSingleFetchFnRequest,
-	ODataSingleOperationMethod,
-	ODataSingleTransform,
-	ODataUpdateFnOptions
+	type ODataFetchFnImplementationArgs,
+	type ODataFetchFnRequest,
+	type ODataFetchFnRunner,
+	type ODataFetchFnSharedOptions,
+	type ODataFunctionImportFnOptions,
+	type ODataQueryArrayTransform,
+	type ODataQueryFnOptions,
+	type ODataQuerySingleTransform,
+	type ODataReadFnOptions,
+	type ODataSingleFetchFnRequest,
+	type ODataSingleOperationMethod,
+	type ODataSingleTransform,
+	type ODataUpdateFnOptions
 } from "./odataFetchFn";
 import {
 	buildTargetPath,
@@ -39,6 +46,7 @@ import {
 	ODATA_OPERATION_QUERY,
 	ODATA_OPERATION_FUNCTION_IMPORT
 } from "./odataOperationConstants";
+import { resolveODataFetchOptions } from "./resolveODataFetchOptions";
 import { resolveODataBaseUrl } from "./transport";
 import { ODATA_BASE_URL_DEFAULT, ODATA_BASE_URL_DIRECT } from "./transport/odataBaseUrlConstants";
 import {
@@ -55,14 +63,6 @@ import {
 	SAP_DP0_PATH_PREFIX
 } from "./transport/odataTransportConstants";
 import { getODataMetadataData } from "./useODataMetadataQuery";
-
-import type {
-	ODataOperationMethod,
-	ODataServiceConfig,
-	ODataTargetMetadata,
-	UnwrappedODataParameters,
-	WrappedODataParameters
-} from "@ryuzaki13/react-foundation-lib/odata-service";
 
 type ODataDevHelperName =
 	| "odataFetchFnDev"
@@ -249,7 +249,7 @@ function createODataFetchFnDevRunner<I>(
 		const requestMethod = resolveRequestMethod(target, method);
 		const targetPath = buildTargetPath(target, odata, params, method);
 
-		const queryOptions = swCache ? { ...options, baseUrl, swCache } : { ...options, baseUrl };
+		const queryOptions = resolveODataFetchOptions(method, target, options, baseUrl, swCache);
 		const requestInit = { ...init, method: requestMethod, body, signal };
 		const request = buildODataFetchRequest(targetPath, queryOptions, requestInit);
 

@@ -1,7 +1,14 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { QueryClient } from "@tanstack/react-query";
+import {
+	type ODataOperationMethod,
+	type ODataServiceConfig,
+	type ODataTargetMetadata,
+	type UnwrappedODataParameters,
+	type WrapODataParameters
+} from "@ryuzaki13/react-foundation-lib/odata-service";
+import { type QueryClient } from "@tanstack/react-query";
 
-import { odataFetch, ODataFetchOptions } from "./odataFetch";
+import { odataFetch, type ODataFetchOptions } from "./odataFetch";
 import {
 	buildTargetPath,
 	resolveODataTarget,
@@ -18,16 +25,9 @@ import {
 	ODATA_OPERATION_FUNCTION_IMPORT
 } from "./odataOperationConstants";
 import { parseODataResponseByMetadata } from "./parseODataResponseByMetadata";
+import { resolveODataFetchOptions } from "./resolveODataFetchOptions";
 import { isNoContentResponse, resolveODataBaseUrl } from "./transport/fetch";
 import { getODataMetadataData } from "./useODataMetadataQuery";
-
-import type {
-	ODataOperationMethod,
-	ODataServiceConfig,
-	ODataTargetMetadata,
-	UnwrappedODataParameters,
-	WrapODataParameters
-} from "@ryuzaki13/react-foundation-lib/odata-service";
 
 export interface ODataFetchFnSharedOptions<I> {
 	/**
@@ -285,7 +285,7 @@ export function odataFetchFn(...args: ODataFetchFnImplementationArgs): ODataFetc
 
 		const targetPath = buildTargetPath(target, odata, isPlainEntityQuery ? {} : params, method);
 
-		const queryOptions = swCache ? { ...options, baseUrl, swCache } : { ...options, baseUrl };
+		const queryOptions = resolveODataFetchOptions(method, target, options, baseUrl, swCache);
 		const requestInit = { ...init, method: requestMethod, body, signal };
 
 		if (method === ODATA_OPERATION_QUERY) {

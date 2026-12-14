@@ -1339,6 +1339,10 @@ const filter = `CompanyId eq '${userInput}'`;
 
 `buildODataFilter` вызывается внутри `odataFetch`.
 
+Для `odataQueryFn` и `odataQueryFnDev` тип логического значения без явного `condition.type` уточняется по метаданным колонки целевой сущности. С `@ryuzaki13/react-foundation-lib` версии `2.41.1` и выше поле `Edm.Boolean` получает литерал `true` или `false` без кавычек. Для строкового флага ABAP и неизвестного поля сохраняются `'X'` и `' '`. Это правило действует и во вложенных группах, независимо от `autoParse`.
+
+При прямом вызове `odataFetch` метаданные не загружаются. Для поля `Edm.Boolean` передайте `type: "boolean"` в самом условии.
+
 ### `sorts`
 
 ```ts

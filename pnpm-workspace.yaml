@@ -1,3 +1,7 @@
 # Нативный resolver нужен ESLint; остальные install scripts требуют отдельного рассмотрения.
 allowBuilds:
     unrs-resolver: true
+
+# Для тестов фильтров нужна первая версия с поддержкой явного Edm.Boolean.
+minimumReleaseAgeExclude:
+    - '@ryuzaki13/react-foundation-lib@2.41.1'
